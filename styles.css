@@ -1,0 +1,64 @@
+/* ---- SHORTS BLOCKER ---- */
+/* Hide Shorts shelf on the home page */
+body.block-shorts-active ytd-rich-shelf-renderer[is-shorts],
+body.block-shorts-active ytd-reel-shelf-renderer {
+    display: none !important;
+}
+
+/* Hide Shorts videos in grid views */
+body.block-shorts-active ytd-grid-video-renderer:has(ytd-thumbnail-overlay-time-status-renderer[overlay-style="SHORTS"]),
+body.block-shorts-active ytd-rich-item-renderer:has(ytd-thumbnail-overlay-time-status-renderer[overlay-style="SHORTS"]),
+body.block-shorts-active ytd-video-renderer:has(ytd-thumbnail-overlay-time-status-renderer[overlay-style="SHORTS"]) {
+    display: none !important;
+}
+
+/* Hide the Shorts tab in the left sidebar */
+body.block-shorts-active ytd-guide-entry-renderer:has(a[title="Shorts"]),
+body.block-shorts-active ytd-mini-guide-entry-renderer[aria-label="Shorts"] {
+    display: none !important;
+}
+
+/* Hide explicit Shorts links */
+body.block-shorts-active a[title="Shorts"] {
+    display: none !important;
+}
+
+/* ---- GAMES / PLAYABLES BLOCKER ---- */
+/* Hide the Playables shelf on the home page and any item containing the mini-game card */
+body.block-games-active ytd-rich-shelf-renderer:has(mini-game-card-renderer),
+body.block-games-active ytd-rich-item-renderer:has(mini-game-card-renderer),
+body.block-games-active ytd-rich-shelf-renderer:has(*[class*="game-card"]),
+body.block-games-active ytd-rich-shelf-renderer:has([title*="Playables"]) {
+    display: none !important;
+}
+
+/* Hide Playables tab in the left sidebar */
+body.block-games-active ytd-guide-entry-renderer:has(a[title="Playables"]),
+body.block-games-active a[title="Playables"] {
+    display: none !important;
+}
+
+/* ---- TOAST NOTIFICATION ---- */
+.shorts-blocker-toast {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    background-color: #282828;
+    color: #ffffff;
+    padding: 16px 24px;
+    border-radius: 8px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    z-index: 999999;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease-in-out;
+    pointer-events: none;
+    border-left: 4px solid #ff0000;
+}
+
+.shorts-blocker-toast.show {
+    transform: translateY(0);
+    opacity: 1;
+}

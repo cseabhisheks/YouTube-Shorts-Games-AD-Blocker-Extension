@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Shorts & Games & AD Blocker",
+  "version": "2.0.0",
+  "description": "Blocks YouTube Shorts and Playables (Games) from your feed and provides toggles.",
+  "icons": {
+    "128": "icon.png"
+  },
+  "permissions": [
+    "storage",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "*://*.youtube.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "css": ["styles.css"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
